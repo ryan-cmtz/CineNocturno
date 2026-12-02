@@ -24,7 +24,11 @@ El catálogo local contiene 32 películas. Las favoritas se guardan en el navega
 
 ## Publicar PHP y MySQL
 
-Netlify puede publicar el sitio estático, pero no ejecuta esta aplicación PHP como un servidor PHP tradicional. Para publicar la versión completa, usa un hosting que admita PHP 8, PDO MySQL, `fileinfo`, `mbstring`, sesiones, MySQL/MariaDB y escritura en `php-app/uploads/`. Sube la carpeta completa del proyecto al directorio público para conservar `css/`, `img/` y `php-app/`; el archivo `.htaccess` de la raíz dirige la entrada a `index.php`. En el hosting, crea una base de datos, selecciona esa base en phpMyAdmin e importa los dos SQL anteriores, en orden. Configura estas variables en el panel del hosting:
+Netlify puede publicar el sitio estático, pero no ejecuta esta aplicación PHP como un servidor PHP tradicional. Para publicar la versión completa en InfinityFree, usa la carpeta `htdocs` del dominio y sube dentro de ella la carpeta completa del proyecto para conservar `css/`, `img/` y `php-app/`; el `.htaccess` dirige la entrada a `index.php`.
+
+InfinityFree gratuito no permite configurar variables de entorno PHP desde el panel. Copia `.env.example` como `.env` en la raíz del proyecto y completa los valores que aparecen en **Control Panel → MySQL Databases**. El host de MySQL no es `localhost`; usa el nombre `sql...` que muestra el panel. El nombre de base de datos lleva el prefijo de la cuenta. La contraseña de MySQL es la contraseña del hosting, no la contraseña del Client Area. El `.htaccess` bloquea el acceso web directo a `.env`; comprueba que abrir `https://TU-DOMINIO/.env` dé 403 antes de dejar el sitio publicado.
+
+Crea la base desde el panel de InfinityFree, entra a phpMyAdmin, selecciona esa base e importa los dos SQL anteriores, en orden. Usa un hosting con PHP 8, PDO MySQL, `fileinfo`, `mbstring`, sesiones y permisos de escritura en `php-app/uploads/`.
 
 - `DB_HOST`: servidor MySQL.
 - `DB_NAME`: nombre de la base.
@@ -33,4 +37,4 @@ Netlify puede publicar el sitio estático, pero no ejecuta esta aplicación PHP 
 
 Después crea una cuenta de usuario en la app y promuévela a administradora en phpMyAdmin con la consulta anterior, sustituyendo el correo por el que registraste. No publiques las credenciales de la base en GitHub.
 
-El hosting debe permitir archivos de al menos 5 MB y solicitudes POST de más de 10 MB para aceptar las imágenes y PDFs del panel. Prueba registro, login, permisos de usuario y admin, CRUD, carga de imagen/PDF y cierre de sesión en el dominio público antes de entregar.
+InfinityFree permite subidas PHP de hasta 20 MB por solicitud; limita los archivos guardados en la cuenta a 10 MB cada uno y los PHP/HTML/JS a 1 MB. Las imágenes del proyecto y los archivos subidos deben quedar por debajo de esos topes. Antes de entregar, prueba registro, login, permisos de usuario y admin, CRUD, carga de imagen/PDF y cierre de sesión en el dominio público.
