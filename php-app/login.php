@@ -7,8 +7,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $consulta = $pdo->prepare('SELECT id, nombre, correo, contrasena, rol, activo FROM usuarios WHERE correo = ?');
     $consulta->execute([trim($_POST['correo'] ?? '')]);
     $usuario = $consulta->fetch();
+    $contrasenaIngresada = $_POST['contrasena'] ?? '';
+    $contrasenaCorrecta = false;
 
-    if ($usuario && $usuario['activo'] && password_verify($_POST['contrasena'] ?? '', $usuario['contrasena'])) {
+    if ($usuario && $usuario['activo']) {
+        // Actualiza contraseñas antiguas guardadas como texto plano al primer acceso.
+        $esHash = password_get_info($usuario['contrasena'])['algo'] !== null;
+        $contrasenaCorrecta = $esHash
+            ? password_verify($contrasenaIngresada, $usuario['contrasena'])
+            : hash_equals($usuario['contrasena'], $contrasenaIngresada);
+
+        if ($contrasenaCorrecta && !$esHash) {
+            $hashNuevo = password_hash($contrasenaIngresada, PASSWORD_DEFAULT);
+            $actualizar = $pdo->prepare('UPDATE usuarios SET contrasena = ? WHERE id = ?');
+            $actualizar->execute([$hashNuevo, $usuario['id']]);
+            $usuario['contrasena'] = $hashNuevo;
+        }
+    }
+
+    if ($contrasenaCorrecta) {
         session_regenerate_id(true);
         $_SESSION['usuario'] = ['id' => $usuario['id'], 'nombre' => $usuario['nombre'], 'correo' => $usuario['correo'], 'rol' => $usuario['rol']];
         header('Location: index.php');

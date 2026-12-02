@@ -30,7 +30,7 @@ $paginaActiva = $paginaActiva ?? '';
                 <?php if (!empty($_SESSION['usuario'])): ?>
                     <span><?= escapar($_SESSION['usuario']['nombre']) ?></span>
                     <?php if ($_SESSION['usuario']['rol'] === 'admin'): ?><a href="admin/peliculas.php">Administrar</a><?php endif; ?>
-                    <a href="logout.php">Salir</a>
+                    <form method="post" action="logout.php" class="m-0"><input type="hidden" name="token" value="<?= escapar(tokenCsrf()) ?>"><button class="btn btn-link p-0 text-decoration-none" type="submit">Salir</button></form>
                 <?php else: ?>
                     <a href="login.php">Iniciar sesión</a>
                     <a href="registro.php">Crear cuenta</a>

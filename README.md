@@ -1,18 +1,9 @@
 # CineNocturno
 
-Sitio escolar de películas hecho con HTML, CSS y JavaScript.
+Sitio escolar de películas con su versión estática y una aplicación PHP/MySQL para la rúbrica.
 
-## Archivos principales
+- `index.html`, `catalogo.html`, `fantasia.html`, `recomendaciones.html`, `contacto.html`: versión estática de respaldo.
+- `css/`, `js/`, `img/`: estilos, JavaScript e imágenes locales.
+- `php-app/`: aplicación PHP con login, roles, catálogo y panel CRUD conectado a MySQL.
 
-- index.html: página principal.
-- catalogo.html: búsqueda, filtro y favoritas.
-- fantasia.html: sección de fantasía oscura.
-- recomendaciones.html: películas recomendadas.
-- contacto.html: formulario de recomendación.
-- css/style.css: colores y diseño adaptable.
-- js/script.js: filtro, favoritas, contador y validación.
-- img/: imágenes locales del proyecto.
-
-El sitio usa la rejilla de Bootstrap y las fuentes Cinzel y Poppins. El catálogo guarda las películas favoritas en localStorage del navegador. El formulario valida los datos y muestra una confirmación; no envía información a un servidor.
-
-Las imágenes se guardan en img/. Se pueden reemplazar manteniendo los nombres de archivo o cambiando las rutas en las etiquetas img.
+Las instrucciones para ejecutar con XAMPP y preparar un hosting PHP están en `php-app/README.md`. Netlify sirve la versión estática; la aplicación PHP necesita un hosting compatible con PHP y MySQL.

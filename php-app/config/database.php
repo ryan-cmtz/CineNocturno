@@ -1,9 +1,9 @@
 <?php
-// Conexión para XAMPP. En phpMyAdmin crea primero la base indicada en sql/cinenocturno.sql.
-$host = 'localhost';
-$nombreBase = 'cinenocturno';
-$usuarioBase = 'root';
-$contrasenaBase = '';
+// En XAMPP usa los valores por defecto. En un hosting, define DB_HOST, DB_NAME, DB_USER y DB_PASS.
+$host = getenv('DB_HOST') ?: 'localhost';
+$nombreBase = getenv('DB_NAME') ?: 'cinenocturno';
+$usuarioBase = getenv('DB_USER') ?: 'root';
+$contrasenaBase = getenv('DB_PASS') ?: '';
 
 try {
     $pdo = new PDO(
@@ -15,5 +15,5 @@ try {
     );
 } catch (PDOException $error) {
     http_response_code(500);
-    exit('No se pudo conectar a MySQL. Revisa que MySQL esté iniciado en XAMPP e importa la base de datos.');
+    exit('No se pudo conectar a MySQL. Revisa los datos de conexión e importa la base de datos.');
 }
